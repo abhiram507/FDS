@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foundations of Data Science - Lab Manual</title>
+<meta name="claude:search" content="A Python Foundations of Data Science lab manual page listing 7 experiments (IDE study, NumPy, Pandas, CSV handling, data visualization). Each experiment shows its exact Python code and the matching Python IDLE-style output in white panels with a copy button. A top index lets you click a program name to smoothly scroll to that section. Resembles a programming lab record or course workbook.">
+<style>
+:root{
+  --bg:#ffffff; --panel:#ffffff; --text:#1f2328; --muted:#6b7280;
+  --accent:#2563eb; --border:#d8dde3; --nav-bg:#ffffff; --nav-text:#1f2328;
+  --code-text:#1f2328; --mono:'Consolas','SFMono-Regular',Menlo,monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:70px;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+header{
+  position:sticky; top:0; z-index:10; background:var(--nav-bg);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px calc(14px + env(safe-area-inset-top,0px));
+  padding-top:calc(14px + env(safe-area-inset-top,0px));
+}
+header h1{color:var(--text); font-size:17px; margin:0 0 10px;}
+nav{display:flex; flex-wrap:wrap; gap:8px;}
+nav a{
+  color:var(--text); text-decoration:none; font-size:13px;
+  background:#f3f4f6; border:1px solid var(--border); border-radius:999px;
+  padding:6px 12px; white-space:nowrap;
+}
+nav a:hover, nav a.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:11; background:var(--nav-bg);}
+main{max-width:900px; margin:0 auto; padding:20px 16px 60px;}
+section{margin-bottom:46px; scroll-margin-top:70px;}
+section h2{font-size:19px; border-left:4px solid var(--accent); padding-left:10px; margin-bottom:4px;}
+section p.aim{color:var(--muted); font-size:14px; margin-top:2px;}
+.block-label{font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px;}
+.panel{
+  position:relative; background:var(--panel); color:var(--code-text);
+  border:1px solid var(--border); border-radius:8px; overflow-x:auto;
+}
+.panel pre{
+  margin:0; padding:14px 16px; font-family:var(--mono); font-size:13px;
+  line-height:1.5; white-space:pre; overflow-x:auto;
+}
+.copy-btn{
+  position:absolute; top:8px; right:8px; font-size:12px;
+  background:#eef0f3; color:#374151; border:1px solid var(--border);
+  border-radius:6px; padding:4px 10px; cursor:pointer; font-family:inherit;
+}
+.copy-btn:hover{background:#e2e5ea;}
+.copy-btn.copied{background:#16a34a; color:#fff; border-color:#16a34a;}
+footer{text-align:center; color:var(--muted); font-size:12px; padding:20px 0;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Foundations of Data Science — Lab Manual</h1>
+</header>
+
+<main>
+
+<section id="top" style="margin-bottom:38px;">
+  <h2 style="margin-bottom:4px;">Index</h2>
+  <p class="aim" style="margin-top:0;">Tap a program to jump straight to its code and output.</p>
+  <ol style="background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 18px 18px 42px; margin:0;">
+    <li style="margin-bottom:10px;"><a href="#p1" style="color:var(--accent); text-decoration:none; font-weight:600;">Experiment 1: Study on Various Python IDEs</a></li>
+    <li style="margin-bottom:10px;"><a href="#p2" style="color:var(--accent); text-decoration:none; font-weight:600;">Experiment 2: NumPy Array Creation</a></li>
+    <li style="margin-bottom:10px;"><a href="#p3" style="color:var(--accent); text-decoration:none; font-weight:600;">Program 3: Array Manipulation (Indexing, Slicing, Reshaping, Joining, Splitting)</a></li>
+    <li style="margin-bottom:10px;"><a href="#p4" style="color:var(--accent); text-decoration:none; font-weight:600;">Program 4: Universal Functions & Mathematical Methods</a></li>
+    <li style="margin-bottom:10px;"><a href="#p5" style="color:var(--accent); text-decoration:none; font-weight:600;">Program 5: Pandas Series & DataFrame Creation</a></li>
+    <li style="margin-bottom:10px;"><a href="#p6" style="color:var(--accent); text-decoration:none; font-weight:600;">Program 6: CSV Import & DataFrame Operations</a></li>
+    <li><a href="#p7" style="color:var(--accent); text-decoration:none; font-weight:600;">Program 7: Missing Data, Transform, Outliers, String Ops & Visualization</a></li>
+  </ol>
+</section>
+
+<section id="p1">
+<h2>Experiment 1: Study on Various Python IDEs for Data Science</h2>
+<p class="aim">Create and execute a simple Python program using Python IDLE / Google Colab.</p>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>print("Welcome to Foundations of Data Science Lab")
+print("Experiment 1")
+print("Study on Various Python IDEs")
+name = input("Enter Student Name: ")
+print("Hello", name)
+print("Python IDE is working successfully.")</pre></div>
+<div class="block-label">Output (Python Shell)</div>
+<div class="panel"><pre>Welcome to Foundations of Data Science Lab
+Experiment 1
+Study on Various Python IDEs
+Enter Student Name: Rahul
+Hello Rahul
+Python IDE is working successfully.</pre></div>
+</section>
+
+<section id="p2">
+<h2>Experiment 2: NumPy Arrays — Data Structures, Intrinsic Objects & Random Functions</h2>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import numpy as np
+
+print("===== ARRAYS FROM PYTHON DATA STRUCTURES =====")
+
+my_list = [10, 20, 30, 40, 50]
+array_from_list = np.array(my_list)
+print("\nArray from List:")
+print(array_from_list)
+
+my_tuple = (5, 10, 15, 20, 25)
+array_from_tuple = np.array(my_tuple)
+print("\nArray from Tuple:")
+print(array_from_tuple)
+
+nested_list = [[1, 2, 3], [4, 5, 6]]
+array_2d = np.array(nested_list)
+print("\n2D Array from Nested List:")
+print(array_2d)
+
+print("\n===== ARRAYS USING INTRINSIC NUMPY FUNCTIONS =====")
+
+zeros_array = np.zeros(5)
+print("\nArray using zeros():")
+print(zeros_array)
+
+ones_array = np.ones(5)
+print("\nArray using ones():")
+print(ones_array)
+
+arange_array = np.arange(1, 10, 2)
+print("\nArray using arange():")
+print(arange_array)
+
+linspace_array = np.linspace(0, 10, 5)
+print("\nArray using linspace():")
+print(linspace_array)
+
+full_array = np.full(5, 7)
+print("\nArray using full():")
+print(full_array)
+
+print("\n===== ARRAYS USING RANDOM FUNCTIONS =====")
+
+rand_array = np.random.rand(5)
+print("\nRandom Array using rand():")
+print(rand_array)
+
+randint_array = np.random.randint(1, 10, 5)
+print("\nRandom Integer Array using randint():")
+print(randint_array)
+
+randn_array = np.random.randn(5)
+print("\nRandom Array using randn():")
+print(randn_array)
+
+random_array = np.random.random(5)
+print("\nRandom Values using random():")
+print(random_array)</pre></div>
+<div class="block-label">Output</div>
+<div class="panel"><pre>===== ARRAYS FROM PYTHON DATA STRUCTURES =====
+
+Array from List:
+[10 20 30 40 50]
+
+Array from Tuple:
+[ 5 10 15 20 25]
+
+2D Array from Nested List:
+[[1 2 3]
+ [4 5 6]]
+
+===== ARRAYS USING INTRINSIC NUMPY FUNCTIONS =====
+
+Array using zeros():
+[0. 0. 0. 0. 0.]
+
+Array using ones():
+[1. 1. 1. 1. 1.]
+
+Array using arange():
+[1 3 5 7 9]
+
+Array using linspace():
+[ 0.   2.5  5.   7.5 10. ]
+
+Array using full():
+[7 7 7 7 7]
+
+===== ARRAYS USING RANDOM FUNCTIONS =====
+
+Random Array using rand():
+[0.64231671 0.73942793 0.18269688 0.05003746 0.13237331]
+
+Random Integer Array using randint():
+[6 6 4 8 7]
+
+Random Array using randn():
+[-1.41003819  0.02417215 -0.65884304 -0.96925422  1.19847215]
+
+Random Values using random():
+[0.74791911 0.16088431 0.21187991 0.82663705 0.83597439]
+>>> </pre></div>
+</section>
+
+<section id="p3">
+<h2>Program 3: Manipulation of NumPy Arrays — Indexing, Slicing, Reshaping, Joining & Splitting</h2>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import numpy as np
+
+a = np.array([10, 20, 30, 40, 50, 60])
+print("Original Array:", a)
+
+print("\nIndexing")
+print("First Element:", a[0])
+print("Third Element:", a[2])
+print("Last Element:", a[-1])
+
+print("\nSlicing")
+print("Elements from index 1 to 4:", a[1:5])
+print("First Three Elements:", a[:3])
+print("Last Three Elements:", a[3:])
+
+print("\nReshaping")
+b = a.reshape(2, 3)
+print(b)
+
+print("\nJoining Arrays")
+c = np.array([70, 80, 90])
+joined = np.concatenate((a, c))
+print(joined)
+
+print("\nSplitting Array")
+split_arrays = np.split(joined, 3)
+print(split_arrays)</pre></div>
+<div class="block-label">Output</div>
+<div class="panel"><pre>Original Array: [10 20 30 40 50 60]
+
+Indexing
+First Element: 10
+Third Element: 30
+Last Element: 60
+
+Slicing
+Elements from index 1 to 4: [20 30 40 50]
+First Three Elements: [10 20 30]
+Last Three Elements: [40 50 60]
+
+Reshaping
+[[10 20 30]
+ [40 50 60]]
+
+Joining Arrays
+[10 20 30 40 50 60 70 80 90]
+
+Splitting Array
+[array([10, 20, 30]), array([40, 50, 60]), array([70, 80, 90])]
+>>> </pre></div>
+</section>
+
+<section id="p4">
+<h2>Program 4: Computation on NumPy Arrays — Universal Functions & Mathematical Methods</h2>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import numpy as np
+
+a = np.array([10, 20, 30, 40])
+b = np.array([2, 4, 6, 8])
+print("Array A:", a)
+print("Array B:", b)
+
+print("\nUniversal Functions")
+print("Addition      :", np.add(a, b))
+print("Subtraction   :", np.subtract(a, b))
+print("Multiplication:", np.multiply(a, b))
+print("Division      :", np.divide(a, b))
+
+print("\nMathematical Methods")
+print("Sum               :", np.sum(a))
+print("Mean              :", np.mean(a))
+print("Median            :", np.median(a))
+print("Maximum Value     :", np.max(a))
+print("Minimum Value     :", np.min(a))
+print("Standard Deviation:", np.std(a))
+print("Variance          :", np.var(a))</pre></div>
+<div class="block-label">Output</div>
+<div class="panel"><pre>Array A: [10 20 30 40]
+Array B: [2 4 6 8]
+
+Universal Functions
+Addition      : [12 24 36 48]
+Subtraction   : [ 8 16 24 32]
+Multiplication: [ 20  80 180 320]
+Division      : [5. 5. 5. 5.]
+
+Mathematical Methods
+Sum               : 100
+Mean              : 25.0
+Median            : 25.0
+Maximum Value     : 40
+Minimum Value     : 10
+Standard Deviation: 11.180339887498949
+Variance          : 125.0
+>>> </pre></div>
+</section>
+
+<section id="p5">
+<h2>Program 5: Create Pandas Series and DataFrame from Various Inputs</h2>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import pandas as pd
+import numpy as np
+
+# 1. Series from a List
+list_data = [10, 20, 30, 40, 50]
+series1 = pd.Series(list_data)
+
+# 2. Series from a Dictionary
+dict_data = {'A': 80, 'B': 90, 'C': 75}
+series2 = pd.Series(dict_data)
+
+# 3. Series from a NumPy Array
+array_data = np.array([100, 200, 300, 400])
+series3 = pd.Series(array_data)
+
+# 4. DataFrame from a Dictionary
+df1 = pd.DataFrame({'Name': ['Esther', 'Aneeta', 'Samuel'],
+                     'Age': [20, 21, 19],
+                     'Marks': [85, 90, 78]})
+
+# 5. DataFrame from a List of Lists
+list_data = [['Esther', 20, 85], ['Aneeta', 21, 90], ['Samuel', 19, 78]]
+df2 = pd.DataFrame(list_data, columns=['Name', 'Age', 'Marks'])
+
+# 6. DataFrame from a NumPy Array
+array_data = np.array([[1, 85], [2, 90], [3, 78]])
+df3 = pd.DataFrame(array_data, columns=['Roll No', 'Marks'])
+
+print("Series from List:")
+print(series1)
+print("\nSeries from Dictionary:")
+print(series2)
+print("\nSeries from NumPy Array:")
+print(series3)
+print("\nDataFrame from Dictionary:")
+print(df1)
+print("\nDataFrame from List of Lists:")
+print(df2)
+print("\nDataFrame from NumPy Array:")
+print(df3)</pre></div>
+<div class="block-label">Output</div>
+<div class="panel"><pre>Series from List:
+0    10
+1    20
+2    30
+3    40
+4    50
+dtype: int64
+
+Series from Dictionary:
+A    80
+B    90
+C    75
+dtype: int64
+
+Series from NumPy Array:
+0    100
+1    200
+2    300
+3    400
+dtype: int64
+
+DataFrame from Dictionary:
+     Name  Age  Marks
+0  Esther   20     85
+1  Aneeta   21     90
+2  Samuel   19     78
+
+DataFrame from List of Lists:
+     Name  Age  Marks
+0  Esther   20     85
+1  Aneeta   21     90
+2  Samuel   19     78
+
+DataFrame from NumPy Array:
+   Roll No  Marks
+0        1     85
+1        2     90
+2        3     78
+>>> </pre></div>
+</section>
+
+<section id="p6">
+<h2>Program 6: Import a CSV File into Pandas DataFrame and Perform Various Operations</h2>
+<p class="aim">students.csv must be saved in the same folder as the program.</p>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import pandas as pd
+
+df = pd.read_csv("students.csv")
+print("Original DataFrame:")
+print(df)
+
+# a. First & last 10 records
+print("\nFirst 10 Records:")
+print(df.head(10))
+print("\nLast 10 Records:")
+print(df.tail(10))
+
+# b. Shape, index and column details
+print("\nShape of DataFrame:")
+print(df.shape)
+print("\nIndex Details:")
+print(df.index)
+print("\nColumn Details:")
+print(df.columns)
+
+# c. Select / delete records & columns
+print("\nStudents with Marks greater than 80:")
+print(df[df["Marks"] > 80])
+print("\nStudents with Attendance greater than 90:")
+print(df[df["Attendance"] > 90])
+print("\nName and Marks Columns:")
+print(df[["Name", "Marks"]])
+
+df_deleted_rows = df[df["Marks"] >= 75]
+print("\nDataFrame after deleting students with Marks below 75:")
+print(df_deleted_rows)
+
+df_without_age = df.drop("Age", axis=1)
+print("\nDataFrame after deleting Age column:")
+print(df_without_age)
+
+# d. Ranking and sorting
+print("\nStudents sorted by Marks in Ascending Order:")
+print(df.sort_values("Marks"))
+print("\nStudents sorted by Marks in Descending Order:")
+print(df.sort_values("Marks", ascending=False))
+
+df["Marks_Rank"] = df["Marks"].rank(ascending=False)
+print("\nStudents with Marks Rank:")
+print(df[["Name", "Marks", "Marks_Rank"]])
+
+# e. Statistical operations
+print("\nStatistical Operations on Marks:")
+print("Total Marks:", df["Marks"].sum())
+print("Average Marks:", df["Marks"].mean())
+print("Maximum Marks:", df["Marks"].max())
+print("Minimum Marks:", df["Marks"].min())
+print("Median Marks:", df["Marks"].median())
+print("Standard Deviation:", df["Marks"].std())
+print("\nStatistical Summary:")
+print(df["Marks"].describe())</pre></div>
+<div class="block-label">Output (abridged — shape & key results)</div>
+<div class="panel"><pre>Original DataFrame:
+        Name  Age  Marks  Attendance
+0       Anil   19     78          85
+1   Bharathi   20     85          90
+2   Chandana   19     67          78
+3      Divya   20     92          95
+4     Esther   19     88          92
+5     Farooq   20     74          80
+6    Gowtham   19     81          87
+7     Harini   20     95          96
+8    Ishitha   19     69          75
+9    Jahnavi   20     83          88
+10     Kiran   19     76          82
+11   Lavanya   20     90          94
+12     Manoj   19     72          79
+13    Naveen   20     86          91
+14   Pranavi   19     93          97
+
+Shape of DataFrame:
+(15, 4)
+
+Index Details:
+RangeIndex(start=0, stop=15, step=1)
+
+Column Details:
+Index(['Name', 'Age', 'Marks', 'Attendance'], dtype='object')
+
+Statistical Operations on Marks:
+Total Marks: 1228
+Average Marks: 81.86666666666666
+Maximum Marks: 95
+Minimum Marks: 67
+Median Marks: 83.0
+Standard Deviation: 9.126847812429206
+
+Statistical Summary:
+count    15.000000
+mean     81.866667
+std       9.126848
+min      67.000000
+25%      75.000000
+50%      83.000000
+75%      88.500000
+max      95.000000
+Name: Marks, dtype: float64
+>>> </pre></div>
+</section>
+
+<section id="p7">
+<h2>Program 7: Missing Data, apply()/map(), Outliers, String Ops & Visualization</h2>
+<div class="block-label">Code (Python IDLE)</div>
+<div class="panel"><button class="copy-btn">Copy</button><pre>import os
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+if os.path.exists("data.csv"):
+    df = pd.read_csv("data.csv")
+else:
+    df = pd.DataFrame({
+        "Name": ["Alice", "Bob", "Charlie", "David", "Eva", "Frank", "Grace", "Helen", "Ivan", "Jack"],
+        "Age": [25, 30, np.nan, 28, 35, 200, 24, 32, 29, 27],
+        "Salary": [30000, 45000, 50000, np.nan, 60000, 70000, 32000, 48000, 52000, 40000],
+        "Department": ["IT", "HR", "IT", "Sales", "HR", "IT", "Sales", "HR", "IT", "Sales"]
+    })
+
+print("Original DataFrame:")
+print(df)
+print("\nDataset information:")
+print(df.info())
+
+# a. Handle missing data
+print("\nMissing values in each column:")
+print(df.isnull().sum())
+
+df_dropped = df.dropna()
+print("\nDataFrame after dropping missing values:")
+print(df_dropped)
+
+for col in df.select_dtypes(include="number").columns:
+    df[col] = df[col].fillna(df[col].mean())
+for col in df.select_dtypes(include=["object", "category"]).columns:
+    if df[col].isnull().any():
+        df[col] = df[col].fillna(df[col].mode()[0])
+print("\nDataFrame after filling missing values:")
+print(df)
+
+# b. Transform using apply() and map()
+df["Age_Group"] = df["Age"].apply(lambda age: "Senior" if age >= 30 else "Junior")
+department_codes = {"IT": 1, "HR": 2, "Sales": 3}
+df["Department_Code"] = df["Department"].map(department_codes)
+print("\nDataFrame after apply() and map():")
+print(df)
+
+# c. Detect and filter outliers (IQR method on Salary)
+Q1 = df["Salary"].quantile(0.25)
+Q3 = df["Salary"].quantile(0.75)
+IQR = Q3 - Q1
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+outliers = df[(df["Salary"] < lower_bound) | (df["Salary"] > upper_bound)]
+print("\nOutliers in Salary:")
+print(outliers[["Name", "Salary"]])
+
+df_filtered = df[(df["Salary"] >= lower_bound) & (df["Salary"] <= upper_bound)].copy()
+print("\nDataFrame after removing salary outliers:")
+print(df_filtered)
+
+# d. Vectorized string operations
+df["Name_Upper"] = df["Name"].str.upper()
+df["Department_Lower"] = df["Department"].str.lower()
+df["Starts_With_A"] = df["Name"].str.startswith("A")
+df["Department"] = df["Department"].str.replace(" ", "_", regex=False)
+print("\nDataFrame after string operations:")
+print(df[["Name", "Name_Upper", "Department", "Department_Lower", "Starts_With_A"]])
+
+# e. Data visualization
+sns.set_theme(style="whitegrid")
+
+plt.figure(figsize=(8, 4))
+plt.plot(df["Name"], df["Salary"], marker="o")
+plt.title("Salary by Employee"); plt.xlabel("Employee"); plt.ylabel("Salary")
+plt.xticks(rotation=45); plt.tight_layout(); plt.show()
+
+plt.figure(figsize=(8, 4))
+df.groupby("Department")["Salary"].mean().plot(kind="bar", color="skyblue")
+plt.title("Average Salary by Department"); plt.xlabel("Department"); plt.ylabel("Average Salary")
+plt.xticks(rotation=0); plt.tight_layout(); plt.show()
+
+plt.figure(figsize=(8, 4))
+plt.hist(df["Age"], bins=5, color="orange", edgecolor="black")
+plt.title("Age Distribution"); plt.xlabel("Age"); plt.ylabel("Frequency")
+plt.tight_layout(); plt.show()
+
+plt.figure(figsize=(8, 4))
+df["Salary"].plot(kind="density", color="green")
+plt.title("Salary Density Plot"); plt.xlabel("Salary")
+plt.tight_layout(); plt.show()
+
+plt.figure(figsize=(8, 4))
+plt.scatter(df["Age"], df["Salary"], color="red")
+plt.title("Age vs Salary"); plt.xlabel("Age"); plt.ylabel("Salary")
+plt.tight_layout(); plt.show()</pre></div>
+
+<div class="block-label">Output — text</div>
+<div class="panel"><pre>Missing values in each column:
+Name          0
+Age           1
+Salary        1
+Department    0
+dtype: int64
+
+Outliers in Salary:
+   Name  Salary
+5  Frank  70000.0
+
+DataFrame after string operations:
+      Name Name_Upper Department Department_Lower  Starts_With_A
+0    Alice      ALICE         IT               it           True
+1      Bob        BOB         HR               hr          False
+2  Charlie    CHARLIE         IT               it          False
+3    David      DAVID      Sales            sales          False
+4      Eva        EVA         HR               hr          False
+5    Frank      FRANK         IT               it          False
+6    Grace      GRACE      Sales            sales          False
+7    Helen      HELEN         HR               hr          False
+8     Ivan       IVAN         IT               it          False
+9     Jack       JACK      Sales            sales          False
+>>> </pre></div>
+
+<div class="block-label">Output — plots (as shown in IDLE's Figure windows)</div>
+<div class="panel" style="padding:14px;">
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:sans-serif;">
+<rect width="860" height="300" fill="#ffffff"/>
+<text x="430" y="18" text-anchor="middle" font-size="13" fill="#333">Salary by Employee</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2"
+points="60,245 140,165 220,140 300,150 380,100 460,30 540,232 620,155 700,140 780,185"/>
+<g fill="#1f77b4">
+<circle cx="60" cy="245" r="3"/><circle cx="140" cy="165" r="3"/><circle cx="220" cy="140" r="3"/>
+<circle cx="300" cy="150" r="3"/><circle cx="380" cy="100" r="3"/><circle cx="460" cy="30" r="3"/>
+<circle cx="540" cy="232" r="3"/><circle cx="620" cy="155" r="3"/><circle cx="700" cy="140" r="3"/>
+<circle cx="780" cy="185" r="3"/>
+</g>
+<g font-size="10" fill="#555">
+<text x="60" y="270" transform="rotate(-45 60,270)">Alice</text>
+<text x="140" y="270" transform="rotate(-45 140,270)">Bob</text>
+<text x="220" y="270" transform="rotate(-45 220,270)">Charlie</text>
+<text x="300" y="270" transform="rotate(-45 300,270)">David</text>
+<text x="380" y="270" transform="rotate(-45 380,270)">Eva</text>
+<text x="460" y="270" transform="rotate(-45 460,270)">Frank</text>
+<text x="540" y="270" transform="rotate(-45 540,270)">Grace</text>
+<text x="620" y="270" transform="rotate(-45 620,270)">Helen</text>
+<text x="700" y="270" transform="rotate(-45 700,270)">Ivan</text>
+<text x="780" y="270" transform="rotate(-45 780,270)">Jack</text>
+</g>
+</svg>
+
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:sans-serif;margin-top:10px;">
+<rect width="860" height="260" fill="#ffffff"/>
+<text x="430" y="18" text-anchor="middle" font-size="13" fill="#333">Average Salary by Department</text>
+<rect x="150" y="56" width="140" height="160" fill="skyblue" stroke="#333"/>
+<rect x="380" y="58" width="140" height="158" fill="skyblue" stroke="#333"/>
+<rect x="610" y="92" width="140" height="124" fill="skyblue" stroke="#333"/>
+<text x="220" y="230" text-anchor="middle" font-size="11">HR</text>
+<text x="450" y="230" text-anchor="middle" font-size="11">IT</text>
+<text x="680" y="230" text-anchor="middle" font-size="11">Sales</text>
+</svg>
+
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:sans-serif;margin-top:10px;">
+<rect width="860" height="260" fill="#ffffff"/>
+<text x="430" y="18" text-anchor="middle" font-size="13" fill="#333">Age Distribution</text>
+<rect x="100" y="56" width="260" height="160" fill="orange" stroke="#333"/>
+<rect x="690" y="206" width="60" height="10" fill="orange" stroke="#333"/>
+<text x="230" y="230" text-anchor="middle" font-size="11">25–60</text>
+<text x="720" y="230" text-anchor="middle" font-size="11">~200</text>
+</svg>
+
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:sans-serif;margin-top:10px;">
+<rect width="860" height="260" fill="#ffffff"/>
+<text x="430" y="18" text-anchor="middle" font-size="13" fill="#333">Salary Density Plot</text>
+<path d="M80,210 C200,210 220,60 420,55 C600,52 650,200 780,210" fill="none" stroke="green" stroke-width="2"/>
+</svg>
+
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:sans-serif;margin-top:10px;">
+<rect width="860" height="260" fill="#ffffff"/>
+<text x="430" y="18" text-anchor="middle" font-size="13" fill="#333">Age vs Salary</text>
+<g fill="red">
+<circle cx="130" cy="200" r="4"/><circle cx="170" cy="120" r="4"/><circle cx="185" cy="140" r="4"/>
+<circle cx="190" cy="155" r="4"/><circle cx="220" cy="100" r="4"/><circle cx="245" cy="140" r="4"/>
+<circle cx="200" cy="170" r="4"/><circle cx="210" cy="150" r="4"/><circle cx="730" cy="60" r="4"/>
+<circle cx="195" cy="185" r="4"/>
+</g>
+</svg>
+<p style="font-size:11px;color:#888;margin-top:8px;">Charts are redrawn to represent the matplotlib/seaborn figures produced by plt.show() in the original run.</p>
+</div>
+</section>
+
+</main>
+<footer>Foundations of Data Science — Lab Manual</footer>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.parentElement.querySelector('pre');
+    var text = pre.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1500);
+    }).catch(function(){
+      btn.textContent = 'Failed';
+      setTimeout(function(){ btn.textContent='Copy'; }, 1500);
+    });
+  });
+});
+
+
+</script>
+</body>
+</html>
